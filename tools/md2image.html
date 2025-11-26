@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown to Image</title>
+    <link
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Updated html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+      #output {
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-top: 10px;
+        background: #fff; /* ensures white background in PNG */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h1 class="text-center">Markdown to Image Converter</h1>
+      <div class="form-group">
+        <textarea
+          id="markdown"
+          class="form-control"
+          rows="10"
+          placeholder="Write your markdown here..."
+        ></textarea>
+      </div>
+      <button id="convert" class="btn btn-primary">Convert to Image</button>
+
+      <div id="output" class="mt-4"></div>
+      <a id="downloadBtn" class="btn btn-success mt-2" style="display: none"
+        >Download Image</a
+      >
+    </div>
+
+    <script>
+      document.getElementById("convert").onclick = function () {
+        const markdownText = document.getElementById("markdown").value;
+        const htmlContent = marked.parse(markdownText); // updated syntax
+        document.getElementById("output").innerHTML = htmlContent;
+
+        // Wait for rendering
+        setTimeout(() => {
+          html2canvas(document.getElementById("output")).then(canvas => {
+            const imgData = canvas.toDataURL("image/png");
+            const downloadBtn = document.getElementById("downloadBtn");
+            downloadBtn.href = imgData;
+            downloadBtn.download = "markdown-image.png";
+            downloadBtn.style.display = "inline-block";
+          });
+        }, 100);
+      };
+    </script>
+  </body>
+</html>
